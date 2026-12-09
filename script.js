@@ -158,37 +158,38 @@ const PROJECTS = {
   'refinery': {
     tag: 'Process simulation · Heat integration',
     title: 'Heat-Integrated Crude & Vacuum Refinery Flowsheet',
-    lede: 'A steady-state model of a 100 kbpd crude and vacuum distillation complex in DWSIM, built entirely by Python scripts, with a heat-recovery network that removes most of the fired-heater duty.',
+    lede: 'A steady-state DWSIM model of a 100 kbpd crude and vacuum distillation complex with a gas plant, sweetening and sulphur recovery, built entirely by Python scripts, plus a crude-preheat network designed from a pinch analysis.',
     metrics: [
-      ['Heat recovered', '112 MW', 'across 13 exchangers'],
-      ['Heater duty', '−81%', '138.5 → 27.0 MW, crude train'],
-      ['Balance', '100.000%', 'mass closure; sulphur in = out']
+      ['Heat recovered', '107 MW', 'across 18 exchangers, 3 trains'],
+      ['Heater duty', '−70%', '150 → 45 MW, crude trains'],
+      ['Of pinch target', '~90%', 'minimum hot utility is about 28 MW']
     ],
     body: [
-      'Feed is a heavy, sour, salty Arab-Heavy-type crude (27.6 °API, 2.85 wt% sulphur). The flowsheet covers desalting, crude and vacuum distillation, light-ends recovery, amine treating, MEROX sweetening and Claus sulphur recovery with a tail-gas incinerator.',
-      'Because every unit is created by script, the whole flowsheet can be rebuilt or changed without redrawing. Products include naphtha, kerosene, diesel, AGO, LVGO, HVGO, vacuum residue, propane, LPG, fuel gas and liquid sulphur.'
+      'Feed is 589,000 kg/h of Arab-Heavy-type crude (27.6 °API, 2.85 wt% sulphur, 11 PTB salt). The flowsheet covers desalting, a pre-fractionator, atmospheric and vacuum distillation, two debutanisers, a deethaniser and a depropaniser, LPG and fuel-gas amine treating, naphtha and LPG mercaptan sweetening, and Claus sulphur recovery with a tail-gas incinerator.',
+      'Yields in wt% of crude: naphtha 7.1, kerosene 16.4, diesel 13.2, AGO 4.3, LVGO 12.6, HVGO 12.8 and vacuum residue 32.1. Mass balance closes to 100% and the sulphur balance closes. Because every unit is created by script, the flowsheet can be rebuilt after any change without redrawing.'
     ],
     steps: [
-      '<b>Crude basis:</b> 19 real compounds and 11 pseudo-components with the Peng–Robinson property package.',
-      '<b>Flash fix:</b> DWSIM’s default flash gave false all-vapour results above ~250 °C; switching to Nested Loops v2 resolved it.',
-      '<b>Hybrid model:</b> cut-point splitter chains for the wide-boiling main columns, with rigorous debutanisers, deethaniser and depropaniser that all converge.',
-      '<b>Heat integration:</b> 13 exchangers recover heat from product draws, debutaniser bottoms and the pre-fractionator overhead into three preheat trains (minimum approach 13.9 K).',
-      '<b>Closing the loops:</b> real Recycle blocks for thermal recycles and the sulphur-unit feed; the firebox burns the plant’s own sweet fuel gas.'
+      '<b>Crude basis:</b> 19 real compounds and 11 pseudo-components from an assay script, with the Peng–Robinson package and the Nested Loops v2 flash.',
+      '<b>Hybrid model:</b> cut-point splitter chains for the wide-boiling crude and vacuum towers, with rigorous debutanisers, deethaniser and depropaniser that all converge.',
+      '<b>Pinch analysis:</b> at a 15 K minimum approach the minimum hot utility is about 28 MW. A baseline run with utility-only heating supplies the stream data.',
+      '<b>Network design:</b> 18 exchangers on three crude trains with three trim heaters recover about 107 MW from product draws and overhead streams, roughly 90% of the target.',
+      '<b>Closing the loops:</b> Recycle blocks tie back streams DWSIM cannot order in a flowsheet this large; the build is re-run after any upstream change.',
+      '<b>Stated limits:</b> draw temperatures are inputs, not predictions; exchanger areas use typical coefficients with no rigorous rating; amine and caustic circuits are simplified splits.'
     ],
     table: {
       label: 'Results · steady-state solution',
       head: ['Item', 'Utility-heated', 'Heat-integrated'],
       rows: [
-        ['Crude-train heater duty', '138.5 MW', '*27.0 MW (−81%)'],
-        ['Incl. 17.2 MW vacuum furnace', '155.7 MW', '*44.2 MW (−72%)'],
-        ['Heat recovered', '–', '112.2 MW'],
-        ['Minimum approach', '–', '13.9 K']
+        ['Crude-train heater duty', '~150 MW', '*~45 MW (−70%)'],
+        ['Vacuum furnace', '~15 MW', '~15 MW (unchanged)'],
+        ['Largest remaining heater', '–', 'Atmospheric furnace, ~39 MW'],
+        ['Heat recovered', '–', '~107 MW'],
+        ['Minimum approach', '–', '15 K']
       ]
     },
-    tools: ['DWSIM 10', 'Python', 'Peng–Robinson', 'Crude assay characterisation', 'Heat exchanger networks'],
+    tools: ['DWSIM 10', 'Python', 'Peng–Robinson', 'Crude assay characterisation', 'Pinch analysis', 'Heat exchanger networks'],
     repo: CHEME + 'Crude%20and%20Vacuum%20Refinery%20Flowsheet%20with%20Heat%20Integration%20(DWSIM)'
   },
-
   'hx': {
     tag: 'Equipment design · Software',
     title: 'Shell-and-Tube Heat Exchanger Design Tool',
@@ -274,6 +275,15 @@ function localStorage_set(k, v) { try { localStorage.setItem(k, v); } catch (e) 
   }
   setTimeout(type, 900);
 })();
+
+/* ---------- Skill cards: cursor spotlight ---------- */
+document.querySelectorAll('.skill, .proj, .mini, .tl-item').forEach(card => {
+  card.addEventListener('pointermove', e => {
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  });
+});
 
 /* ---------- Reveal on scroll ---------- */
 const revealObserver = new IntersectionObserver((entries) => {

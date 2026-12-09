@@ -342,6 +342,66 @@ em{font-family:var(--font-serif);font-style:italic;font-weight:400;letter-spacin
 }
 .skill-ico svg{width:18px;height:18px}
 .skill h3{font-weight:600;font-size:1rem;letter-spacing:-.015em}
+/* ---------------- shared polish: spotlight, hover, timeline rail ---------------- */
+.proj,.mini,.tl-item{position:relative;isolation:isolate}
+.proj::after,.mini::after,.tl-item::after{
+  content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;opacity:0;pointer-events:none;transition:opacity .35s;
+  background:radial-gradient(380px circle at var(--mx,50%) var(--my,0%),var(--accent-soft),transparent 70%);
+}
+.proj:hover::after,.mini:hover::after,.tl-item:hover::after{opacity:1}
+.proj-index{transition:color .3s}
+.proj:hover .proj-index,.proj:focus-visible .proj-index{color:var(--accent)}
+.proj-metrics dd{transition:color .3s}
+.proj:hover .proj-metrics dd{color:var(--accent)}
+.proj:hover{transform:translateY(-2px)}
+.mini h3{transition:color .25s}
+.mini:hover h3{color:var(--accent)}
+/* grey surname with only a faint teal cast at the far end, no hue shift to purple */
+.hero-name span{padding:0 .08em .12em 0;margin-right:-.08em;background:linear-gradient(100deg,var(--faint) 55%,color-mix(in srgb,var(--faint) 78%,var(--accent)));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero-profile{transition:border-color .3s,box-shadow .4s var(--ease)}
+.hero-profile:hover{border-color:var(--line-strong);box-shadow:var(--shadow)}
+.hero-facts dd{transition:color .25s}
+.hero-facts div:hover dd{color:var(--accent)}
+.btn-primary{transition:transform .25s var(--ease),box-shadow .3s,background .2s,color .2s}
+.btn-primary:hover{transform:translateY(-2px)}
+/* experience: a rail with a node per role; the latest node pulses */
+.timeline{padding-left:28px}
+.timeline::before{content:"";position:absolute;left:5px;top:34px;bottom:34px;width:1px;background:linear-gradient(var(--accent),var(--line) 40%,var(--line))}
+.tl-item::before{
+  content:"";position:absolute;left:-28px;top:34px;width:11px;height:11px;border-radius:50%;
+  background:var(--bg);border:2px solid var(--line-strong);transition:border-color .3s,background .3s;
+}
+.tl-item:first-child::before{border-color:var(--accent);background:var(--accent)}
+.tl-item:hover::before{border-color:var(--accent)}
+.tl-item{transition:border-color .3s,transform .4s var(--ease)}
+.tl-item:hover{border-color:var(--line-strong)}
+.tl-item:first-child .tl-when::after{
+  content:"Latest";display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;
+  font-size:.64rem;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);
+}
+@media (max-width:640px){.timeline{padding-left:20px}.tl-item::before{left:-20px}.timeline::before{left:-15px}}
+
+.skills-grid{counter-reset:sk}
+.skill{position:relative;overflow:hidden;display:flex;flex-direction:column;counter-increment:sk;isolation:isolate}
+.skill::before{
+  content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .35s;
+  background:radial-gradient(320px circle at var(--mx,50%) var(--my,0%),var(--accent-soft),transparent 70%);
+}
+.skill::after{
+  content:counter(sk,decimal-leading-zero);position:absolute;top:22px;right:24px;
+  font-family:var(--font-mono);font-size:.7rem;color:var(--faint);letter-spacing:.05em;
+}
+.skill:hover::before{opacity:1}
+.skill:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.skill{transition:opacity .8s var(--ease),border-color .3s,transform .4s var(--ease),box-shadow .4s var(--ease)}
+.skill-ico{transition:background .3s,color .3s}
+.skill:hover .skill-ico{background:var(--accent);color:var(--accent-ink)}
+.skill-use{padding-bottom:16px;border-bottom:1px dashed var(--line)}
+.skills-legend{display:flex;align-items:center;gap:8px;margin-top:18px;font-size:.8rem;color:var(--faint)}
+.skills-legend i{width:30px;height:16px;border-radius:999px;border:1px solid var(--line-strong);background:var(--accent-soft)}
+.skill-head{margin-bottom:12px}
+.skill-use{font-family:var(--font-mono);font-size:.68rem;color:var(--faint);letter-spacing:.01em;margin-bottom:16px;line-height:1.5}
+.skill .chips li.core{color:var(--text);border-color:var(--line-strong);background:var(--accent-soft)}
 
 /* ---------------- about ---------------- */
 .about-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
