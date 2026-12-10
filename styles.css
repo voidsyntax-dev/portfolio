@@ -602,3 +602,28 @@ em{font-family:var(--font-serif);font-style:italic;font-weight:400;letter-spacin
   *,*::before,*::after{animation:none!important;transition:none!important}
   .reveal,.hero-inner > *{opacity:1;transform:none}
 }
+
+/* ---------------- larger case-study panel text ---------------- */
+.modal-panel{width:min(860px,100vw)}
+.modal-body{padding:36px 44px 56px}
+.modal-tag{font-size:.8rem}
+.modal-body h3{font-size:clamp(1.75rem,3.2vw,2.4rem)}
+.modal-lede{font-size:1.14rem;line-height:1.6}
+.modal-metrics dt{font-size:.74rem}
+.modal-metrics dd{font-size:1.65rem}
+.modal-metrics span{font-size:.88rem}
+.modal-label{font-size:.8rem}
+#modalContent p{font-size:1.06rem;line-height:1.7}
+.modal-steps li{font-size:1.02rem;line-height:1.6;padding:15px 18px 15px 54px}
+.modal-steps li::before{font-size:.82rem;top:16px;left:16px}
+.modal-table{font-size:.98rem}
+.modal-table th{font-size:.74rem}
+.modal-figure figcaption{font-size:.9rem}
+.modal-body > .btn{font-size:1rem}
+@media (max-width:640px){
+  .modal-body{padding:24px 18px 40px}
+  .modal-lede{font-size:1.05rem}
+  .modal-metrics dd{font-size:1.45rem}
+}
+
+#modalDeep .deep-text{color:var(--muted);font-size:1.06rem;line-height:1.7;margin-bottom:12px}
