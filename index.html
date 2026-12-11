@@ -125,7 +125,7 @@
     <header class="section-head reveal">
       <p class="kicker">01 / Selected work</p>
       <h2>Flagship projects</h2>
-      <p class="section-sub">Six end-to-end builds, each with a reproducible repository. Open one for the method, numbers and plots.</p>
+      <p class="section-sub">Seven end-to-end builds, each with a reproducible repository. Open one for the method, numbers and plots.</p>
     </header>
 
     <div class="proj-list">
@@ -145,8 +145,24 @@
         <span class="proj-open" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </article>
 
-      <article class="proj reveal" data-project="soft-sensor" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open case study: Soft Sensor for Ethylbenzene Production">
+      <article class="proj reveal" data-project="crude-assay" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open case study: Which Crudes Need a Full Assay?">
         <div class="proj-index">02</div>
+        <div class="proj-main">
+          <p class="proj-tag">Crude selection · Machine learning</p>
+          <h3>Which Crudes Need a Full Assay?</h3>
+          <p class="proj-desc">Estimates a crude’s yields and sulphur from four quick lab tests, values it with a refinery linear program, and shows when the uncertainty is enough to buy the wrong crude and which cargoes are worth a full assay.</p>
+          <ul class="chips"><li>Python</li><li>scikit-learn</li><li>Refinery LP</li><li>Conformal prediction</li><li>182 assays</li></ul>
+        </div>
+        <dl class="proj-metrics">
+          <div><dt>Picks best crude</dt><dd>74%</dd><span>of five; 54% on API alone</span></div>
+          <div><dt>Value lost</dt><dd>$0.27</dd><span>per barrel, vs $0.80</span></div>
+          <div><dt>Targeted assays</dt><dd>~60%</dd><span>of losses removed by testing 30%</span></div>
+        </dl>
+        <span class="proj-open" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </article>
+
+      <article class="proj reveal" data-project="soft-sensor" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open case study: Soft Sensor for Ethylbenzene Production">
+        <div class="proj-index">03</div>
         <div class="proj-main">
           <p class="proj-tag">Soft sensing · Process analytics</p>
           <h3>Soft Sensor for Ethylbenzene Production</h3>
@@ -162,7 +178,7 @@
       </article>
 
       <article class="proj reveal" data-project="tep" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open case study: Tennessee Eastman Fault Detection and Diagnosis">
-        <div class="proj-index">03</div>
+        <div class="proj-index">04</div>
         <div class="proj-main">
           <p class="proj-tag">Fault detection · Process monitoring</p>
           <h3>Tennessee Eastman Fault Detection &amp; Diagnosis</h3>
@@ -178,7 +194,7 @@
       </article>
 
       <article class="proj reveal" data-project="energy" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open case study: Day-Ahead Solar and Wind Power Forecasting">
-        <div class="proj-index">04</div>
+        <div class="proj-index">05</div>
         <div class="proj-main">
           <p class="proj-tag">Time-series forecasting · Clean energy</p>
           <h3>Day-Ahead Solar &amp; Wind Power Forecasting</h3>
@@ -194,33 +210,33 @@
       </article>
 
       <article class="proj reveal" data-project="refinery" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open case study: Heat-Integrated Crude and Vacuum Refinery Flowsheet">
-        <div class="proj-index">05</div>
+        <div class="proj-index">06</div>
         <div class="proj-main">
           <p class="proj-tag">Process simulation · Heat integration</p>
           <h3>Heat-Integrated Crude &amp; Vacuum Refinery Flowsheet</h3>
-          <p class="proj-desc">A 100 kbpd heavy sour crude and vacuum distillation complex scripted in DWSIM through Python, with desalting, rigorous light-ends columns, amine treating, MEROX and Claus sulphur recovery, plus an 18-exchanger crude preheat network.</p>
-          <ul class="chips"><li>DWSIM</li><li>Python scripting</li><li>Peng–Robinson</li><li>Pinch analysis</li><li>Heat exchanger network</li></ul>
+          <p class="proj-desc">A 100 kbpd crude and vacuum unit in DWSIM with an 18-exchanger preheat network, taken through to what a plant would ask before spending money: can the exchangers be built, what do they pay back, and what happens with a different crude?</p>
+          <ul class="chips"><li>DWSIM</li><li>Pinch analysis</li><li>Exchanger design</li><li>Economics</li><li>Python</li></ul>
         </div>
         <dl class="proj-metrics">
-          <div><dt>Heat recovered</dt><dd>107 MW</dd><span>18 exchangers, 3 trains</span></div>
-          <div><dt>Heater duty</dt><dd>−70%</dd><span>150 → 45 MW, crude trains</span></div>
-          <div><dt>Of pinch target</dt><dd>~90%</dd><span>28 MW minimum hot utility</span></div>
+          <div><dt>Net saving</dt><dd>US$17.7M</dd><span>per year, vs no heat recovery</span></div>
+          <div><dt>Payback</dt><dd>1.3 yr</dd><span>on US$22.4M installed</span></div>
+          <div><dt>Heater duty</dt><dd>−70%</dd><span>150 → 45 MW</span></div>
         </dl>
         <span class="proj-open" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </article>
 
       <article class="proj reveal" data-project="hx" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open case study: Shell-and-Tube Heat Exchanger Design Tool">
-        <div class="proj-index">06</div>
+        <div class="proj-index">07</div>
         <div class="proj-main">
           <p class="proj-tag">Equipment design · Software</p>
           <h3>Shell-and-Tube Heat Exchanger Design Tool</h3>
-          <p class="proj-desc">A tested Python package with a CLI and web UI that sizes exchangers by Kern and Bell–Delaware methods, searches tube, pass, shell and baffle layouts under pressure-drop and TEMA limits, and exports Excel reports.</p>
-          <ul class="chips"><li>Python</li><li>Bell–Delaware</li><li>TEMA</li><li>pytest</li><li>openpyxl</li></ul>
+          <p class="proj-desc">A tested Python package that sizes exchangers by the Bell–Delaware method, checked against published worked examples and used to design the refinery preheat train. Runs from the command line or right in the browser.</p>
+          <ul class="chips"><li>Python</li><li>Bell–Delaware</li><li>TEMA</li><li>pytest</li><li>Runs online</li></ul>
         </div>
         <dl class="proj-metrics">
-          <div><dt>Automated tests</dt><dd>146</dd><span>thermal → web UI</span></div>
+          <div><dt>Used for</dt><dd>17</dd><span>refinery preheat exchangers</span></div>
+          <div><dt>Automated tests</dt><dd>205</dd><span>incl. textbook examples</span></div>
           <div><dt>Design solver</dt><dd>240 → 48</dd><span>tubes, all checks passed</span></div>
-          <div><dt>Energy balance</dt><dd>&lt;0.0001 K</dd><span>outlet temperature error</span></div>
         </dl>
         <span class="proj-open" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </article>
@@ -345,8 +361,8 @@
     <div class="skills-grid">
       <div class="skill reveal">
         <div class="skill-head"><span class="skill-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V5m0 14h16M8 15l3-4 3 2 5-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>Machine Learning</h3></div>
-        <p class="skill-use">Soft sensor · Energy forecasting · Predictive maintenance</p>
-        <ul class="chips"><li class="core">scikit-learn</li><li class="core">XGBoost</li><li class="core">LightGBM</li><li>Ridge · PLS · SVR</li><li>Random forest</li><li>MLP</li><li>PCA</li><li>Quantile regression</li><li>Feature engineering</li><li>Imbalanced learning</li><li>Time-series validation</li></ul>
+        <p class="skill-use">Crude assay · Soft sensor · Energy forecasting</p>
+        <ul class="chips"><li class="core">scikit-learn</li><li class="core">XGBoost</li><li class="core">LightGBM</li><li>Ridge · PLS · SVR</li><li>Random forest</li><li>MLP</li><li>PCA</li><li>Quantile regression</li><li>Feature engineering</li><li>Imbalanced learning</li><li>Time-series validation</li><li>Conformal prediction</li></ul>
       </div>
       <div class="skill reveal">
         <div class="skill-head"><span class="skill-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="5" cy="7" r="2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="5" cy="17" r="2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="19" cy="7" r="2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="19" cy="17" r="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M7 7.8 10.2 11M7 16.2l3.2-3.2M13.8 11 17 7.8M13.8 13l3.2 3.2" stroke="currentColor" stroke-width="1.7"/></svg></span><h3>Deep Learning</h3></div>
@@ -531,6 +547,7 @@
         <ul class="chips" id="modalTools"></ul>
       </div>
       <a class="btn btn-primary" id="modalRepo" href="#" target="_blank" rel="noopener">View repository ↗</a>
+      <a class="btn btn-ghost" id="modalDemo" target="_blank" rel="noopener" style="display:none">Try it online ↗</a>
     </div>
   </div>
 </div>

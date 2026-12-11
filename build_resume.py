@@ -11,7 +11,7 @@ import segno         # QR code
 URL = sys.argv[1] if len(sys.argv) > 1 else 'https://voidsyntax-dev.github.io/portfolio/'
 SHOW = URL.replace('https://', '').rstrip('/')
 HERE = pathlib.Path(__file__).parent
-SRC_PHOTO_PDF = pathlib.Path(r'D:\portfolio-backup\resume-latex-original.pdf')      # the photo is taken from the original LaTeX resume
+SRC_PHOTO_PDF = pathlib.Path(__file__).parent / 'resume.pdf'      # the photo is taken from the existing resume
 OUT = HERE / 'resume.pdf'
 TMP = HERE / '_body.pdf'
 
@@ -101,21 +101,24 @@ html += proj('Pressure-Gauge Reader for Compressor Leak Detection', 'YOLO11-Pose
     'Read held-out gauges to about &plusmn;0.005 kg/cm&sup2;, read all photos from an unseen camera correctly, and ran live '
     'leak / no-leak tests on a compressor from a phone camera stream with a real-time dashboard.',
 ])
+html += proj('Which Crudes Need a Full Assay?', 'scikit-learn, Conformal Prediction, Linear Programming', [
+    'Predicted crude distillation yields and sulphur from four lab tests (182 assays, 126 crudes) with calibrated error bars, and '
+    'judged the model by the purchase decision it leads to, using a refinery linear program.',
+    'Picked the best of five unseen crudes 74% of the time against 54% for API gravity alone; testing the least certain 30% in '
+    'full removes about 60% of the remaining losses.',
+])
 html += proj('Heat-Integrated Crude and Vacuum Refinery Flowsheet', 'DWSIM, Python', [
-    'Scripted a 100 kbpd heavy sour crude (27.6 API, 2.85 wt% sulphur) and vacuum distillation complex in DWSIM via Python, '
-    'with desalting, a pre-fractionator, rigorous light-ends columns, amine treating, MEROX sweetening and Claus sulphur '
-    'recovery, closing the mass and sulphur balances.',
-    'Ran a pinch analysis (minimum hot utility about 28 MW at 15 K approach) and designed an 18-exchanger crude preheat '
-    'network recovering 107 MW, roughly 90% of the target, cutting crude-train heater duty by about 70% (150 to 45 MW).',
+    'Scripted a 100 kbpd crude and vacuum unit in DWSIM and designed an 18-exchanger preheat network recovering 107 MW, cutting '
+    'heater duty from 150 to 45 MW (screening estimate: US$17.7 million a year, 1.3-year payback).',
 ])
 html += proj('Shell-and-Tube Heat Exchanger Design Tool', 'Python, Bell&ndash;Delaware, TEMA', [
-    'Developed a tested Python package with CLI and web UI that sizes exchangers by Kern and Bell&ndash;Delaware methods, '
-    'searches tube, pass, shell and baffle layouts under pressure-drop limits, and exports Excel reports.',
+    'Developed a Python package (command line and browser) with 205 tests that designs exchangers by the Bell&ndash;Delaware '
+    'method, and used it to size the refinery preheat train.',
 ])
 
 html += section('Technical Skills')
 html += skill('Languages', 'Python, <span style="white-space:nowrap;font-family:sans-serif;font-size:8.6pt">C++</span>, MATLAB')
-html += skill('Machine Learning', 'scikit-learn, XGBoost, LightGBM, PyTorch, Ridge, PLS, SVR, random forest, MLP, LSTM autoencoder, PCA, quantile regression, feature engineering, time-series validation')
+html += skill('Machine Learning', 'scikit-learn, XGBoost, LightGBM, PyTorch, Ridge, PLS, SVR, random forest, MLP, LSTM autoencoder, PCA, quantile regression, conformal prediction, feature engineering, time-series validation')
 html += skill('Computer Vision', 'YOLO11 pose estimation, OpenCV, homography-based image rectification')
 html += skill('Reinforcement Learning &amp; Control', 'PPO, Stable-Baselines3, Gymnasium, behaviour cloning, DAgger, reward shaping, nonlinear MPC (CasADi, IPOPT), PI tuning')
 html += skill('Process Analytics', 'Soft sensors, fault detection and diagnosis, statistical process monitoring (T&sup2;, SPE), anomaly detection, energy forecasting')
@@ -231,7 +234,7 @@ pg.insert_text((qx + size / 2 - cw / 2, qy + size + 11), cap, fontname=FI, fonts
 pg.insert_link({'kind': fitz.LINK_URI, 'from': fitz.Rect(qx, qy, qx + size, qy + size + 14), 'uri': URL})
 
 # photo from the existing resume
-src = fitz.open(str(SRC_PHOTO_PDF))
+src = fitz.open(stream=SRC_PHOTO_PDF.read_bytes(), filetype='pdf')
 img = max(src[0].get_images(full=True), key=lambda i: i[2] * i[3] if i[5] != 'DeviceGray' else 0)
 data = src.extract_image(img[0])['image']
 px, py, pw, ph = 490, 24, 69, 89
