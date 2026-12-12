@@ -43,11 +43,6 @@ html += ('<p class="just">Chemical engineering undergraduate at NIT Calicut buil
          'forecasting and computer vision for instrument reading. Backed by refinery simulation in DWSIM, Python-built '
          'equipment design tools, and refinery and chemical plant internships at Reliance, IOCL and Jubilant Ingrevia.</p>')
 
-html += section('Education')
-html += head('National Institute of Technology Calicut', 'May 2028', 'B.Tech, Chemical Engineering &mdash; CGPA: 8.78 / 10', 'Kozhikode, Kerala')
-html += head('Green Valley High School', '2024', 'CBSE Class XII &mdash; 93.2%', 'Vadodara, Gujarat')
-html += head('Bright Day School', '2022', 'CBSE Class X &mdash; 94.8%', 'Vadodara, Gujarat')
-
 html += section('Experience')
 html += job('Reliance Industries Limited, VMD Site', 'Dec 2026', 'Intern, Naphtha Cracker Plant', 'Vadodara, Gujarat',
     'Observed how the mother NCP plant sets the operating objectives for the naphtha cracker complex, with each downstream '
@@ -79,27 +74,13 @@ html += proj('Reinforcement Learning Control of a Van de Vusse CSTR', 'PPO, Imit
     'On a held-out plant with 15&ndash;22% kinetic mismatch, the agent matched MPC tracking error (0.046 vs 0.110 mol/L for PI) '
     'at 0.6 ms per decision, 20&ndash;50&times; less compute, with no temperature-limit violations.',
 ])
-html += proj('Day-Ahead Solar and Wind Power Forecasting', 'LightGBM, Quantile Regression, Weather Forecast Data', [
-    'Built 1&ndash;24 h ahead forecasts of Belgian solar, onshore and offshore wind generation from archived ECMWF weather '
-    'forecasts, using only inputs actually available at issue time to rule out leakage.',
-    'Engineered physics features (clear-sky index, sun position, 100 m wind power density, air density, shear) and trained '
-    'LightGBM point and 10/50/90% quantile models on a strict time-based split.',
-    'Cut nRMSE by 54% for solar and 10&ndash;23% for wind over persistence and power-curve baselines, and beat the grid '
-    'operator&rsquo;s own day-ahead forecast for onshore (3.94 vs 4.08%) and offshore wind (8.57 vs 8.85%).',
-])
-html += proj('Tennessee Eastman Fault Detection and Diagnosis', 'PCA, XGBoost, LSTM Autoencoder', brk=True, bullets=[
-    'Built detection and diagnosis pipelines for 20 faults across 52 process variables on the official benchmark split, and '
-    'compiled the Fortran simulator to verify its operating point within 0.24%.',
-    'Implemented PCA (T&sup2;, SPE) monitoring, XGBoost on windowed features and an LSTM autoencoder on a Kaggle GPU, with one '
-    'fixed alarm rule and thresholds set only on held-out normal runs.',
-    'XGBoost detected 98.0% of faulty runs with 86.5% diagnosis accuracy at 0.20% false alarms over 5 seeds; label-shuffle and '
-    'train-test hashing checks ruled out data leakage.',
-])
-html += proj('Pressure-Gauge Reader for Compressor Leak Detection', 'YOLO11-Pose, OpenCV, Computer Vision', [
-    'Trained a YOLO11 pose model to locate the dial centre, scale endpoints and needle tip on analog pressure gauges, then '
-    'removed camera tilt with a template homography to turn needle angle into a pressure reading.',
-    'Read held-out gauges to about &plusmn;0.005 kg/cm&sup2;, read all photos from an unseen camera correctly, and ran live '
-    'leak / no-leak tests on a compressor from a phone camera stream with a real-time dashboard.',
+html += proj('Heat-Integrated Crude and Vacuum Refinery Flowsheet', 'DWSIM, Python', [
+    'Scripted a 100 kbpd crude and vacuum unit in DWSIM, with desalting, light-ends columns, amine treating and Claus sulphur '
+    'recovery, and designed an 18-exchanger preheat network recovering 107 MW (90% of the pinch target).',
+    'Sized the exchangers with my own shell-and-tube design tool, splitting the crude into two paths to stay within pump '
+    'pressure (12,748 m&sup2; in 76 shells).',
+    'Heater duty falls from 150 to 45 MW (screening estimate: US$17.7 million a year, 1.3-year payback); my crude assay model '
+    'predicts the heater duty on other crudes from four lab tests to within 0.6 MW (median, 180 assays).',
 ])
 html += proj('Which Crudes Need a Full Assay?', 'scikit-learn, Conformal Prediction, Linear Programming', [
     'Predicted crude distillation yields and sulphur from four lab tests (182 assays, 126 crudes) with calibrated error bars, and '
@@ -107,9 +88,17 @@ html += proj('Which Crudes Need a Full Assay?', 'scikit-learn, Conformal Predict
     'Picked the best of five unseen crudes 74% of the time against 54% for API gravity alone; testing the least certain 30% in '
     'full removes about 60% of the remaining losses.',
 ])
-html += proj('Heat-Integrated Crude and Vacuum Refinery Flowsheet', 'DWSIM, Python', [
-    'Scripted a 100 kbpd crude and vacuum unit in DWSIM and designed an 18-exchanger preheat network recovering 107 MW, cutting '
-    'heater duty from 150 to 45 MW (screening estimate: US$17.7 million a year, 1.3-year payback).',
+html += proj('Tennessee Eastman Fault Detection and Diagnosis', 'PCA, XGBoost, LSTM Autoencoder', bullets=[
+    'Built PCA (T&sup2;, SPE), XGBoost and LSTM autoencoder pipelines for 20 faults across 52 process variables on the official '
+    'benchmark split, with one fixed alarm rule and thresholds set only on held-out normal runs.',
+    'XGBoost detected 98.0% of faulty runs with 86.5% diagnosis accuracy at 0.20% false alarms over 5 seeds; leakage checks '
+    'passed, and the compiled Fortran simulator matched its operating point within 0.24%.',
+])
+html += proj('Day-Ahead Solar and Wind Power Forecasting', 'LightGBM, Quantile Regression, Weather Forecast Data', brk=True, bullets=[
+    'Built 1&ndash;24 h ahead forecasts of Belgian solar, onshore and offshore wind from archived ECMWF weather forecasts, using '
+    'only inputs available at issue time; LightGBM point and 10/50/90% quantile models on physics features.',
+    'Cut nRMSE by 54% for solar and 10&ndash;23% for wind over persistence and power-curve baselines, and beat the grid '
+    'operator&rsquo;s day-ahead forecast for onshore (3.94 vs 4.08%) and offshore wind (8.57 vs 8.85%).',
 ])
 html += proj('Shell-and-Tube Heat Exchanger Design Tool', 'Python, Bell&ndash;Delaware, TEMA', [
     'Developed a Python package (command line and browser) with 205 tests that designs exchangers by the Bell&ndash;Delaware '
@@ -125,6 +114,11 @@ html += skill('Process Analytics', 'Soft sensors, fault detection and diagnosis,
 html += skill('Process Simulation', 'Aspen Plus, Aspen HYSYS, Aspen Dynamics, DWSIM')
 html += skill('Data &amp; Tools', 'NumPy, Pandas, SciPy, Matplotlib, Jupyter, pytest, Git / GitHub, Kaggle GPU, Excel')
 
+html += section('Education')
+html += head('National Institute of Technology Calicut', 'May 2028', 'B.Tech, Chemical Engineering &mdash; CGPA: 8.78 / 10', 'Kozhikode, Kerala')
+html += head('Green Valley High School', '2024', 'CBSE Class XII &mdash; 93.2%', 'Vadodara, Gujarat')
+html += head('Bright Day School', '2022', 'CBSE Class X &mdash; 94.8%', 'Vadodara, Gujarat')
+
 html += section('Certifications')
 html += '<table class="e"><tr><td class="l">Excel Basics for Data Analysis</td><td class="r"><i>IBM</i></td></tr>'
 html += '<tr><td class="l">Introduction to OSHA: Safety Standards and Compliance</td><td class="r"><i>Coursera</i></td></tr></table>'
@@ -134,8 +128,8 @@ html += '<tr><td class="l">JEE Mains All India Rank 20,972</td><td class="r"><i>
 html += '<tr><td class="l">JEE Advanced All India Rank 20,466</td><td class="r"><i>2024</i></td></tr></table>'
 
 css = '''
-body{margin:0;padding:0;font-family:serif;font-size:9.3pt;line-height:1.155;color:#000}
-h2{font-size:11.5pt;font-weight:normal;margin:7pt 0 3pt 0;padding-bottom:1pt;border-bottom:0.6pt solid #000}
+body{margin:0;padding:0;font-family:serif;font-size:9.5pt;line-height:1.18;color:#000}
+h2{font-size:11.5pt;font-weight:normal;margin:8pt 0 3pt 0;padding-bottom:1pt;border-bottom:0.6pt solid #000}
 p{margin:0}
 .just{text-align:justify}
 table.e{width:100%;margin:2.5pt 0 0 0;border-collapse:collapse}
@@ -240,6 +234,26 @@ data = src.extract_image(img[0])['image']
 px, py, pw, ph = 490, 24, 69, 89
 pg.insert_image(fitz.Rect(px, py, px + pw, py + ph), stream=data, keep_proportion=False)
 pg.draw_rect(fitz.Rect(px, py, px + pw, py + ph), color=(0.55, 0.55, 0.55), width=0.6)
+
+# ---- project titles link to their repositories
+_GH = 'https://github.com/voidsyntax-dev'
+_CHEME = _GH + '/Chemical-Engineering-Projects/tree/main/'
+LINKS = {
+    'Soft Sensor for Ethylbenzene Production': _CHEME + 'Soft%20Sensor%20for%20Ethylbenzene%20Production',
+    'Tennessee Eastman Fault Detection and Diagnosis': _GH + '/Tennessee-Eastman',
+    'Which Crudes Need a Full Assay?': _CHEME + 'Crude%20Assay%20Predictor',
+    'Heat-Integrated Crude and Vacuum Refinery Flowsheet': _CHEME + 'Crude%20and%20Vacuum%20Refinery%20Flowsheet%20with%20Heat%20Integration%20(DWSIM)',
+    'Shell-and-Tube Heat Exchanger Design Tool': _CHEME + 'Shell%20and%20Tube%20heat%20exchanger%20design',
+    'Reinforcement Learning Control of a Van de Vusse CSTR': _GH + '/RL-Valve',
+    'Day-Ahead Solar and Wind Power Forecasting': _GH + '/Clean-energy-prediction',
+}
+for _title, _url in LINKS.items():
+    _found = 0
+    for _pg in doc:
+        for _r in _pg.search_for(_title) or _pg.search_for(_title.replace("fi", "\ufb01")):   # the PDF may store fi as one ligature character
+            if _r.x0 < 60:                     # only the project heading, which starts at the left margin
+                _pg.insert_link({'kind': fitz.LINK_URI, 'from': fitz.Rect(_r.x0, _r.y0 + 2.5, _r.x1, _r.y1 - 3), 'uri': _url}); _found += 1
+    assert _found == 1, (_title, _found)
 
 doc.set_metadata({'title': 'Anant Mukherjee - Resume', 'author': 'Anant Mukherjee'})
 doc.save(str(OUT), garbage=3, deflate=True)
