@@ -129,18 +129,18 @@
     </header>
 
     <div class="proj-list">
-      <article class="proj reveal" data-project="rl-cstr" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open case study: Reinforcement Learning Control of a Van de Vusse CSTR">
+      <article class="proj reveal" data-project="recover-or-warn" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open case study: Recover or Warn, fault-tolerant control of the Tennessee Eastman process">
         <div class="proj-index">01</div>
         <div class="proj-main">
-          <p class="proj-tag">Reinforcement learning · Process control</p>
-          <h3>RL Control of a Van de Vusse CSTR</h3>
-          <p class="proj-desc">An MPC-guided PPO controller for a jacketed reactor with dead time, analyzer delay, valve limits and drifting disturbances. On a plant with 15–22% kinetic mismatch it never saw, it matches nonlinear MPC at a fraction of the compute.</p>
-          <ul class="chips"><li>PPO</li><li>Stable-Baselines3</li><li>Gymnasium</li><li>CasADi + IPOPT</li><li>DAgger</li><li>PyTorch</li></ul>
+          <p class="proj-tag">Process control · Plant safety</p>
+          <h3>Recover or Warn: Fault-Tolerant Plant Supervision</h3>
+          <p class="proj-desc">A supervisor for the Tennessee Eastman benchmark plant that acts when a fault threatens a shutdown: it detects the fault, estimates the compositions, adjusts the plant’s settings to keep it running, and warns the operator when it may not manage to.</p>
+          <ul class="chips"><li>Reinforcement learning</li><li>MPC</li><li>XGBoost</li><li>Soft sensing</li><li>Fortran simulator</li></ul>
         </div>
         <dl class="proj-metrics">
-          <div><dt>Tracking error</dt><dd>0.046</dd><span>mol/L, equal to MPC</span></div>
-          <div><dt>Per decision</dt><dd>0.6 ms</dd><span>20–50× less compute</span></div>
-          <div><dt>T-limit breaches</dt><dd>0</dd><span>across all test sets</span></div>
+          <div><dt>Shutdowns avoided</dt><dd>80–97%</dd><span>PPO, 4 seeds; 45% with base control</span></div>
+          <div><dt>Against MPC</dt><dd>65%</dd><span>held by linear MPC on the same runs</span></div>
+          <div><dt>Soft sensor error</dt><dd>1.6–4.9×</dd><span>lower than the last analyser value</span></div>
         </dl>
         <span class="proj-open" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </article>
@@ -177,24 +177,8 @@
         <span class="proj-open" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </article>
 
-      <article class="proj reveal" data-project="tep" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open case study: Tennessee Eastman Fault Detection and Diagnosis">
-        <div class="proj-index">04</div>
-        <div class="proj-main">
-          <p class="proj-tag">Fault detection · Process monitoring</p>
-          <h3>Tennessee Eastman Fault Detection &amp; Diagnosis</h3>
-          <p class="proj-desc">Detection and diagnosis of 20 faults across 52 process variables on the official benchmark split. PCA (T², SPE), XGBoost and an LSTM autoencoder share one fixed alarm rule, with thresholds set only on held-out normal runs.</p>
-          <ul class="chips"><li>PCA T² / SPE</li><li>XGBoost</li><li>LSTM autoencoder</li><li>Fortran simulator</li><li>pytest</li></ul>
-        </div>
-        <dl class="proj-metrics">
-          <div><dt>Faulty runs detected</dt><dd>98.0%</dd><span>XGBoost, 5 seeds</span></div>
-          <div><dt>Diagnosis accuracy</dt><dd>86.5%</dd><span>20 fault classes</span></div>
-          <div><dt>False alarms</dt><dd>0.20%</dd><span>of normal samples</span></div>
-        </dl>
-        <span class="proj-open" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-      </article>
-
       <article class="proj reveal" data-project="crude-assay" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open case study: Which Crudes Need a Full Assay?">
-        <div class="proj-index">05</div>
+        <div class="proj-index">04</div>
         <div class="proj-main">
           <p class="proj-tag">Crude selection · Machine learning</p>
           <h3>Which Crudes Need a Full Assay?</h3>
@@ -205,6 +189,22 @@
           <div><dt>Picks best crude</dt><dd>74%</dd><span>of five; 54% on API alone</span></div>
           <div><dt>Value lost</dt><dd>$0.27</dd><span>per barrel, vs $0.80</span></div>
           <div><dt>Targeted assays</dt><dd>~60%</dd><span>of losses removed by testing 30%</span></div>
+        </dl>
+        <span class="proj-open" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </article>
+
+      <article class="proj reveal" data-project="hx" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open case study: Shell-and-Tube Heat Exchanger Design Tool">
+        <div class="proj-index">05</div>
+        <div class="proj-main">
+          <p class="proj-tag">Equipment design · Software</p>
+          <h3>Shell-and-Tube Heat Exchanger Design Tool</h3>
+          <p class="proj-desc">A tested Python package that sizes exchangers by the Bell–Delaware method, checked against published worked examples and used to design the refinery preheat train. Runs from the command line or right in the browser.</p>
+          <ul class="chips"><li>Python</li><li>Bell–Delaware</li><li>TEMA</li><li>pytest</li><li>Runs online</li></ul>
+        </div>
+        <dl class="proj-metrics">
+          <div><dt>Used for</dt><dd>17</dd><span>refinery preheat exchangers</span></div>
+          <div><dt>Automated tests</dt><dd>205</dd><span>incl. textbook examples</span></div>
+          <div><dt>Design solver</dt><dd>240 → 48</dd><span>tubes, all checks passed</span></div>
         </dl>
         <span class="proj-open" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </article>
@@ -225,18 +225,18 @@
         <span class="proj-open" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </article>
 
-      <article class="proj reveal" data-project="hx" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open case study: Shell-and-Tube Heat Exchanger Design Tool">
+      <article class="proj reveal" data-project="rl-cstr" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open case study: Reinforcement Learning Control of a Van de Vusse CSTR">
         <div class="proj-index">07</div>
         <div class="proj-main">
-          <p class="proj-tag">Equipment design · Software</p>
-          <h3>Shell-and-Tube Heat Exchanger Design Tool</h3>
-          <p class="proj-desc">A tested Python package that sizes exchangers by the Bell–Delaware method, checked against published worked examples and used to design the refinery preheat train. Runs from the command line or right in the browser.</p>
-          <ul class="chips"><li>Python</li><li>Bell–Delaware</li><li>TEMA</li><li>pytest</li><li>Runs online</li></ul>
+          <p class="proj-tag">Reinforcement learning · Process control</p>
+          <h3>RL Control of a Van de Vusse CSTR</h3>
+          <p class="proj-desc">An MPC-guided PPO controller for a jacketed reactor with dead time, analyzer delay, valve limits and drifting disturbances. On a plant with 15–22% kinetic mismatch it never saw, it matches nonlinear MPC at a fraction of the compute.</p>
+          <ul class="chips"><li>PPO</li><li>Stable-Baselines3</li><li>Gymnasium</li><li>CasADi + IPOPT</li><li>DAgger</li><li>PyTorch</li></ul>
         </div>
         <dl class="proj-metrics">
-          <div><dt>Used for</dt><dd>17</dd><span>refinery preheat exchangers</span></div>
-          <div><dt>Automated tests</dt><dd>205</dd><span>incl. textbook examples</span></div>
-          <div><dt>Design solver</dt><dd>240 → 48</dd><span>tubes, all checks passed</span></div>
+          <div><dt>Tracking error</dt><dd>0.046</dd><span>mol/L, equal to MPC</span></div>
+          <div><dt>Per decision</dt><dd>0.6 ms</dd><span>20–50× less compute</span></div>
+          <div><dt>T-limit breaches</dt><dd>0</dd><span>across all test sets</span></div>
         </dl>
         <span class="proj-open" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </article>
